@@ -8,8 +8,29 @@ hyperlinks, mouse-over actions, timed auto-advance and animation triggers.
 The credits slide lists the original toolchain as an unmodified PowerPoint
 2007 on Windows 7.
 
-
 ![Puzzle_Game_PowerPoint Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (Python)"]
+        UI["extract_decks.py"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["read_rels, slide_order, describe_action, shape_rows"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Local Runtime"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Contents
 
