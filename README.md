@@ -8,6 +8,9 @@ hyperlinks, mouse-over actions, timed auto-advance and animation triggers.
 The credits slide lists the original toolchain as an unmodified PowerPoint
 2007 on Windows 7.
 
+
+![Puzzle_Game_PowerPoint Architecture](docs/architecture.svg)
+
 ## Contents
 
 - [Playing the game](#playing-the-game)
